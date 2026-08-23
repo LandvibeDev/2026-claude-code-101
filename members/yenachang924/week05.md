@@ -2,21 +2,19 @@
 
 - 작성자: yenachang924
 
-> 이번 주 한 줄: **"배포는 끝이 아니라 조건의 변경이다 — SQLite의 재검토 조건이 발동했다."**
+> 이번 주 한 줄: **"배포는 끝이 아니라 조건의 변경이다. SQLite의 재검토 조건이 발동했다."**
 
 ## 1. 한 것
 
-- **Postgres 전환 + Vercel 배포** — [ADR-003](https://github.com/yenachang924/bbangkeep/blob/main/docs/adr/003-sqlite-prisma6.md)에 적어둔 전환 조건(배포 시점, 파일 DB 비영속)이 발동. 스키마 provider 전환, raw SQL 식별자 인용, Vercel 빌드 스크립트. 운영 `public` / 로컬 `dev` / 테스트 `bk_test` **스키마 3단 격리**. 라이브: https://bbangkeep.vercel.app
-- **CI를 컨테이너 Postgres로** — 운영 DB를 CI에서 건드리지 않도록 서비스 컨테이너로 전환. `demo:reset`에 운영 스키마 가드(public이면 중단, 우회는 명시 플래그).
-- **디자인 전면 개편** — 토스 디자인 언어(라이트) + 다크 테마를 토큰 반전만으로. 하단 탭 내비.
-- **ADR-002에 '계획된 분리' 조건 추가** — 결제·재고 도메인을 Spring으로 이식해 같은 테스트·같은 숫자를 재현하는 것을 재검토 조건으로 명시.
-- **HANDOFF.md** — 환경·규약·우선순위 백로그·금지사항을 한 문서로. "다음에 이 레포를 여는 에이전트/사람이 이것만 읽으면 된다"를 목표로. ✍️ (왜 이 시점에 인수인계 문서를 썼는지 — 8/8 지원서 마감·P0 '사장님 AI 비서'와의 관계)
-- ✍️ (당근 사전질문/지원서에 빵킵을 써서 제출한 경험, 아티클 발행 여부)
+- **Postgres 전환 + Vercel 배포**. [ADR-003](https://github.com/yenachang924/bbangkeep/blob/main/docs/adr/003-sqlite-prisma6.md)에 적어둔 전환 조건(배포 시점, 파일 DB 비영속)이 발동. 스키마 provider 전환, raw SQL 식별자 인용, Vercel 빌드 스크립트. 운영 `public` / 로컬 `dev` / 테스트 `bk_test` **스키마 3단 격리**. 라이브: https://bbangkeep.vercel.app
+- **CI를 컨테이너 Postgres로**. 운영 DB를 CI에서 건드리지 않도록 서비스 컨테이너로 전환. `demo:reset`에 운영 스키마 가드(public이면 중단, 우회는 명시 플래그).
+- **디자인 전면 개편**. 토스 디자인 언어(라이트) + 다크 테마를 토큰 반전만으로. 하단 탭 내비.
+- **ADR-002에 '계획된 분리' 조건 추가**. 결제, 재고 도메인을 Spring으로 이식해 같은 테스트, 같은 숫자를 재현하는 것을 재검토 조건으로 명시.
+- **HANDOFF.md**. 환경, 규약, 우선순위 백로그, 금지사항을 한 문서로. "다음에 이 레포를 여는 에이전트/사람이 이것만 읽으면 된다"를 목표로.
 
 ## 2. 막힌 것
 
-- 원격 Render DB(싱가포르)로 로컬 테스트를 돌리면 동시성 테스트가 60초 타임아웃 — 환경 문제. CI는 컨테이너라 그린. 로컬 `.env`의 `?schema=dev`와 테스트의 `&schema=bk_test`가 겹치면 Prisma가 첫 파라미터를 쓰는 함정(6주차에 '교체+public 차단'으로 고침).
-- ✍️ (Vercel·Render 연결에서 막힌 것)
+- 원격 Render DB(싱가포르)로 로컬 테스트를 돌리면 동시성 테스트가 60초 타임아웃. 환경 문제. CI는 컨테이너라 그린. 로컬 `.env`의 `?schema=dev`와 테스트의 `&schema=bk_test`가 겹치면 Prisma가 첫 파라미터를 쓰는 함정(6주차에 '교체+public 차단'으로 고침).
 
 ## 3. 배운 것
 
@@ -25,5 +23,5 @@
 
 ## 4. 다음 주
 
-- 사장님 AI 비서(한 줄 발행) — LLM도 PaymentGateway처럼 게이트웨이로, 초안은 사람이 승인
+- 사장님 AI 비서(한 줄 발행). LLM도 PaymentGateway처럼 게이트웨이로, 초안은 사람이 승인
 - 데모데이(8/23) 시연 준비
